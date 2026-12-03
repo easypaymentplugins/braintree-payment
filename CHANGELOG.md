@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.0.7
+
+### Changed
+
+- More npm keywords (`medusa`, `medusajs`, `medusa-plugin`, `payments`, `payment-provider`, `checkout`) so the plugin ranks higher in npm search, which Medusa scrapes for its [integrations page](https://medusajs.com/integrations). No code changes.
+
+## 0.0.6
+
+### Fixed
+
+- Peer dependency `@medusajs/medusa` was pinned to exactly `2.15.2`, which made `npm install` fail with an `ERESOLVE` conflict in any Medusa project newer than 2.15.2 (for example 2.21.x, where `@medusajs/test-utils` requires a matching `@medusajs/framework`). It now accepts `^2.15.2`, and `@medusajs/cli` was aligned to `^2.15.2` as well.
+- Removed the unused `jsonwebtoken` peer dependency (and its dev dependency), which was left over from the plugin template and forced consumers to install a package the plugin never uses.
+- Added a root (`.`) entry to the `exports` map. The package declared `main`/`types` but the `exports` map blocked them, so `require('@easypayment/medusa-payment-braintree')` failed with `ERR_PACKAGE_PATH_NOT_EXPORTED`. Provider registration via `/providers/easypayment-braintree` was unaffected.
+
 ## 0.0.5
 
 ### Fixed
